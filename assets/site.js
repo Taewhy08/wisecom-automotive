@@ -13,7 +13,9 @@ for (const button of filters) {
 const form = document.getElementById('enquiry-form');
 if (form) {
   const service = form.elements.namedItem('service');
-  const requested = new URLSearchParams(location.search).get('service');
+  const oldServices = {'spare-key':'key-immobilizer-programming', 'smart-key':'key-immobilizer-programming', transponder:'key-immobilizer-programming', lockout:'unsure'};
+  const param = new URLSearchParams(location.search).get('service');
+  const requested = Object.hasOwn(oldServices, param) ? oldServices[param] : param;
   if (Array.from(service.options).some(option => option.value === requested)) service.value = requested;
   const preview = document.getElementById('message-preview');
   const link = document.getElementById('wa-draft');
@@ -32,9 +34,7 @@ if (form) {
       }
     }
     const vehicle = [value('year'), value('make'), value('model')].filter(Boolean).join(' ');
-    const lines = ['Hello Wisecom, I have a car key enquiry.', 'Service: ' + service.selectedOptions[0].textContent, 'Vehicle: ' + vehicle];
-    if (value('area')) lines.push('Area: ' + value('area'));
-    if (value('details')) lines.push('Details: ' + value('details'));
+    const lines = ['Hello Wisecom, I’d like a quote.', 'Service: ' + service.selectedOptions[0].textContent, 'Vehicle: ' + vehicle];
     const message = lines.join('\n');
     destination.searchParams.set('text', message);
     link.href = destination.href;
