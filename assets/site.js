@@ -13,10 +13,31 @@ for (const button of filters) {
 const form = document.getElementById('enquiry-form');
 if (form) {
   const service = form.elements.namedItem('service');
-  const oldServices = {'spare-key':'key-immobilizer-programming', 'smart-key':'key-immobilizer-programming', transponder:'key-immobilizer-programming', lockout:'unsure'};
-  const param = new URLSearchParams(location.search).get('service');
-  const requested = Object.hasOwn(oldServices, param) ? oldServices[param] : param;
+  const requested = new URLSearchParams(location.search).get('service');
   if (Array.from(service.options).some(option => option.value === requested)) service.value = requested;
+
+  const help = document.getElementById('quote-help');
+  const serviceHelp = {
+    'lost-keys': 'In WhatsApp, tell us whether the car has a start button or a key slot and where it is parked.',
+    'spare-key': 'A photo of your working key can help the workshop identify the right spare. You can attach it in WhatsApp.',
+    'smart-key': 'In WhatsApp, mention which buttons work and whether the key still starts the car.',
+    'lockout': 'Include your area or a nearby landmark in WhatsApp so the workshop can check availability.',
+    'transponder': 'Tell the workshop whether you have another key that starts the engine.',
+    'key-immobilizer-programming': 'Mention whether you still have a working key and what the dashboard displays.',
+    'power-bike-key-programming': 'Enter the motorcycle’s year, make and model, and mention in WhatsApp whether a key is available.',
+    'tracker-sim': 'If you already have a tracker, send its model in WhatsApp so the workshop can check installation and SIM requirements.',
+    'tracker-simless': 'Tell the workshop which features you need so it can check device compatibility and any running costs.',
+    'ecu-programming-coding': 'If available, attach a photo of the module label in WhatsApp and mention whether you still have the original.',
+    'module-calibration-adaptation': 'Mention which part was replaced or adjusted and any warning that appeared afterwards.',
+    'diagnostics-electrical': 'Describe when the fault occurs. A photo of the dashboard warning can help.',
+    'bench-eeprom-module-repair': 'If available, share the module label and describe the fault when you open WhatsApp.',
+    'unsure': 'Describe what happens when you use the vehicle. The workshop can help identify the right service.'
+  };
+  function showServiceHelp() {
+    help.textContent = serviceHelp[service.value] || '';
+  }
+  showServiceHelp();
+  service.addEventListener('change', showServiceHelp);
   const preview = document.getElementById('message-preview');
   const link = document.getElementById('wa-draft');
   const destination = new URL(link.href);
