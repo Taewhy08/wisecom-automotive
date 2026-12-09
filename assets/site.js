@@ -24,7 +24,7 @@ if (form) {
     'lockout': 'Include your area or a nearby landmark in WhatsApp so the workshop can check availability.',
     'transponder': 'Tell the workshop whether you have another key that starts the engine.',
     'key-immobilizer-programming': 'Mention whether you still have a working key and what the dashboard displays.',
-    'power-bike-key-programming': 'Enter the motorcycle’s year, make and model, and mention in WhatsApp whether a key is available.',
+    'power-bike-key-programming': 'Enter the year, make and model of your motorcycle or scooter, and mention in WhatsApp whether a key is available.',
     'tracker-sim': 'If you already have a tracker, send its model in WhatsApp so the workshop can check installation and SIM requirements.',
     'tracker-simless': 'Tell the workshop which features you need so it can check device compatibility and any running costs.',
     'ecu-programming-coding': 'If available, attach a photo of the module label in WhatsApp and mention whether you still have the original.',
