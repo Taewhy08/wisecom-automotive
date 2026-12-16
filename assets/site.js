@@ -20,6 +20,15 @@ if (form) {
   const preview = document.getElementById('message-preview');
   const link = document.getElementById('wa-draft');
   const destination = new URL(link.href);
+  const vin = form.elements.namedItem('vin');
+  if (vin) vin.addEventListener('input', () => { vin.value = vin.value.toUpperCase(); });
+  const chip = form.elements.namedItem('chip');
+  const other = form.elements.namedItem('chip_other');
+  if (chip && other) {
+    const syncChip = () => { other.disabled = chip.value !== 'Other'; other.required = !other.disabled; other.closest('label').hidden = other.disabled; };
+    chip.addEventListener('change', syncChip);
+    syncChip();
+  }
   form.addEventListener('input', () => { preview.hidden = true; });
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -35,6 +44,11 @@ if (form) {
     }
     const vehicle = [value('year'), value('make'), value('model')].filter(Boolean).join(' ');
     const lines = ['Hello Wisecom, I’d like a quote.', 'Service: ' + service.selectedOptions[0].textContent, 'Vehicle: ' + vehicle];
+    if (value('vin')) lines.push('VIN: ' + value('vin').toUpperCase());
+    if (value('chip')) lines.push('Chip ID: ' + (value('chip') === 'Other' ? value('chip_other') || 'Other' : value('chip')));
+    if (value('key_type')) lines.push('Key type: ' + value('key_type'));
+    if (value('notes')) lines.push('Additional information: ' + value('notes'));
+    if (value('vin_photo')) lines.push('VIN photo: I will attach it in WhatsApp.');
     const message = lines.join('\n');
     destination.searchParams.set('text', message);
     link.href = destination.href;
