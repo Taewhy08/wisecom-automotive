@@ -64,3 +64,22 @@ document.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
+
+const order = document.getElementById('order-form');
+if (order) {
+  const preview = document.getElementById('order-preview');
+  order.addEventListener('input', () => { preview.hidden = true; });
+  order.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(order);
+    const value = name => String(data.get(name) || '').trim();
+    const lines = ['Hello Wisecom, I would like current product pricing.', 'Product: ' + value('product'), 'Chip ID: ' + value('chip'), 'Quantity: ' + value('quantity'), 'Order type: ' + value('type'), 'Delivery: ' + value('city') + ', ' + value('state')];
+    if (value('reference')) lines.push('Reference: ' + value('reference'));
+    if (value('notes')) lines.push('Notes: ' + value('notes'));
+    const message = lines.join('\n');
+    document.getElementById('order-text').textContent = message;
+    document.getElementById('order-wa').href = 'https://wa.me/2348032260676?text=' + encodeURIComponent(message);
+    preview.hidden = false;
+    preview.focus();
+  });
+}
