@@ -80,12 +80,28 @@ document.addEventListener('keydown', event => {
 const order = document.getElementById('order-form');
 if (order) {
   const preview = document.getElementById('order-preview');
+  const product = order.elements.namedItem('product');
+  function syncProduct() {
+    const category = product.value;
+    for (const field of order.querySelectorAll('[data-product-group]')) {
+      const visible = field.dataset.productGroup === 'chip' ? category === 'Transponder chips' : field.dataset.productGroup === 'super' ? category === 'Universal superchips' : /smart keys|remote keys/i.test(category);
+      field.hidden = !visible;
+      field.style.display = visible ? '' : 'none';
+      for (const input of field.querySelectorAll('input,select')) input.disabled = !visible;
+    }
+    preview.hidden = true;
+  }
+  product.addEventListener('change', syncProduct);
+  syncProduct();
   order.addEventListener('input', () => { preview.hidden = true; });
   order.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(order);
     const value = name => String(data.get(name) || '').trim();
-    const lines = ['Hello Wisecom, I would like current product pricing.', 'Product: ' + value('product'), 'Chip ID: ' + value('chip'), 'Quantity: ' + value('quantity'), 'Order type: ' + value('type'), 'Delivery: ' + value('city') + ', ' + value('state')];
+    const lines = ['Hello Wisecom, I would like current product pricing.', 'Product: ' + value('product'), 'Quantity: ' + value('quantity'), 'Order type: ' + value('type'), 'Delivery: ' + value('city') + ', ' + value('state')];
+    for (const [name,label] of [['chip','Chip ID'],['superchip','Superchip variant'],['brand','Brand'],['key_style','Key type'],['buttons','Buttons'],['frequency','Frequency']]) {
+      if (value(name)) lines.push(label + ': ' + value(name));
+    }
     if (value('reference')) lines.push('Reference: ' + value('reference'));
     if (value('notes')) lines.push('Notes: ' + value('notes'));
     const message = lines.join('\n');
