@@ -255,6 +255,7 @@ select { appearance: none; padding-right: 2rem; background-image: linear-gradien
   display: flex;
   align-items: flex-end;
   padding: clamp(1.5rem, 3vw, 2.75rem);
+  padding-top: 35%;
   background: var(--black);
   color: var(--ivory);
 }
@@ -265,10 +266,16 @@ select { appearance: none; padding-right: 2rem; background-image: linear-gradien
   height: 100%;
   z-index: -1;
 }
-.key-guide-photo img { object-fit: cover; object-position: 50% 43%; }
+.key-guide-photo img {
+  height: 82%;
+  max-height: min(34vw, 21rem);
+  object-fit: cover;
+  object-position: 40% 86%;
+  mask-image: linear-gradient(#000 64%, transparent);
+}
 .key-guide-photo::after {
   content: "";
-  background: linear-gradient(0deg, #0b0d0bf7 0%, #0b0d0bd9 25%, #0b0d0b30 78%);
+  background: linear-gradient(0deg, var(--black) 18%, #101211df 32%, #10121114 64%, transparent 88%);
 }
 .key-guide-photo h2 { max-width: 13ch; }
 .key-guide-photo em { color: var(--gold); }
@@ -305,11 +312,19 @@ select { appearance: none; padding-right: 2rem; background-image: linear-gradien
   html { scroll-padding-top: 5.25rem; }
   .mobilelinks { max-height: calc(100dvh - 5rem); overflow-y: auto; }
 }
+@media (min-width: 621px) and (max-width: 1040px) {
+  .key-guide-photo { align-items: center; padding-top: 51%; }
+}
 @media (max-width: 620px) {
   .key-guide { padding-block: 2rem; }
   .key-guide-panel { grid-template-columns: 1fr; }
-  .key-guide-photo { min-height: 12.3rem; padding: 1.25rem; }
+  .key-guide-photo { min-height: calc(9rem + 30vw); padding: 37% 1.25rem 1.25rem; }
   .key-guide-photo h2 { max-width: 15ch; }
-  .key-guide-photo img { object-position: 50% 36%; }
+  .key-guide-photo img { height: 51vw; max-height: none; object-position: 50% 78%; }
+  .key-guide-photo::after { background: linear-gradient(0deg, var(--black) 30%, #101211de 41%, #1012111c 62%, transparent 89%); }
+  /* Keep the subject visible in the narrow portrait thumbnails. */
+  .servicecard img[src*="calibration.webp"] { object-position: 28% 50%; }
+  .servicecard img[src*="diagnostics.webp"] { object-position: 30% 50%; }
+  .servicecard img[src*="vehicle-tracker.webp"] { object-position: 70% 50%; }
   .key-guide-list a { padding-block: .8rem; }
 }

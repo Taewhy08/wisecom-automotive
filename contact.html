@@ -10,14 +10,42 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wisecom Automotive — vehicle keys and electronics in Ilorin">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/quote.css?v=1">
+<script defer src="./assets/vehicles.js?v=1"></script>
+<script defer src="./assets/quote.js?v=1"></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="shell navwrap"><a class="brand" href="./" aria-label="Wisecom home"><img class="monogram" src="./assets/wisecom-mark.png" width="44" height="44" alt=""><span><b>Wisecom</b><small>Automotive</small></span></a><nav class="primarynav" aria-label="Main navigation"><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav><a class="button goldbtn headcta" href="#quick-quote">Get a quote</a><details class="mobilemenu"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</summary><nav class="mobilelinks" aria-label="Mobile navigation"><a href="./">Home</a><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav></details></div></header><main id="main"><div class="shell intro"><nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav><p class="eyebrow">Contact Wisecom</p><h1>Tell us about your vehicle.</h1><p>Choose a service and send your vehicle details by WhatsApp, or call the Asadam Road workshop directly.</p></div><section class="section compacttop"><div class="shell contactgrid"><div class="formbox" id="quick-quote">
-    <h2>Quick quote</h2><p>Enter your vehicle details to prepare a WhatsApp enquiry.</p>
-    <form id="enquiry-form"><div class="fields">
-      <label class="field">Year<input name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 2016" title="Enter a four-digit year" required></label>
-      <label class="field">Make<input name="make" maxlength="70" placeholder="e.g. Toyota" required></label>
-      <label class="field">Model<input name="model" maxlength="70" placeholder="e.g. Corolla" required></label>
-      <label class="field">Service needed<select name="service" aria-describedby="quote-help" required>
+<body><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="shell navwrap"><a class="brand" href="./" aria-label="Wisecom home"><img class="monogram" src="./assets/wisecom-mark.png" width="44" height="44" alt=""><span><b>Wisecom</b><small>Automotive</small></span></a><nav class="primarynav" aria-label="Main navigation"><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav><a class="button goldbtn headcta" href="#quick-quote">Get a quote</a><details class="mobilemenu"><summary><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</summary><nav class="mobilelinks" aria-label="Mobile navigation"><a href="./">Home</a><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav></details></div></header><main id="main"><section class="section quote-page"><div class="shell contactgrid"><div class="formbox" id="quick-quote">
+  <div class="q-heading"><h1>Get a quote</h1><button id="q-reset" type="button" hidden><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2.5 7.3"/></svg> Reset</button></div>
+  <p class="q-lead">Choose your vehicle and service to prepare a WhatsApp enquiry.</p>
+  <form id="enquiry-form">
+    <div class="fast-makes" hidden>
+      <div class="q-toolbar"><span>Popular makes</span>
+        <div class="v-types" role="group" aria-label="Vehicle type"><button type="button" data-kind="car"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m4 11 2.1-5a2 2 0 0 1 2-1.3h7.8a2 2 0 0 1 2 1.3l2.1 5M2 9l2 2-1 2v5h18v-5l-1-2 2-2M4 11h16M6 14.6h2m8 0h2M5 18v2m14-2v2"/></svg>Cars</button><button type="button" data-kind="bike"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="5" cy="16.5" r="3.3"/><circle cx="19" cy="16.5" r="3.3"/><path d="m19 16.5-4.5-11H12m-7 11 4-7h7m-14 0h4.5l4.5 7H5m6 0 5-7"/></svg>Bikes</button></div>
+      </div>
+      <div class="q-logos" role="group" aria-label="Popular makes"><button type="button" class="make-tile" data-brand="Toyota" aria-pressed="false" aria-label="Toyota"><svg class="badge-icon" viewBox="0 0 50 32" aria-hidden="true" fill="currentColor"><g stroke="currentColor" stroke-width="2.5" fill="none"><ellipse cx="25" cy="16" rx="21.5" ry="13.2"/><ellipse cx="25" cy="16.3" rx="5.6" ry="12.6"/><ellipse cx="25" cy="9.4" rx="15.5" ry="6.6"/></g></svg><span>Toyota</span></button>
+<button type="button" class="make-tile" data-brand="Honda" aria-pressed="false" aria-label="Honda"><svg class="badge-icon" viewBox="0 0 50 32" aria-hidden="true" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M25 2q9 0 14.1.85 4.4.65 4.1 5.85l-.85 14.2q-.4 5.3-5.2 6.1a96 96 0 0 1-24.3 0q-4.8-.8-5.2-6.1L6.8 8.7q-.3-5.2 4.1-5.85Q16 2 25 2Z"/><path d="M12.3 5.9h4.8l2.5 6.9q.5 1.5 2 1.5h6.8q1.5 0 2-1.5l2.5-6.9h4.8L36 26h-5l-1.1-5.7Q29.4 18 27 18h-4q-2.4 0-2.9 2.3L19 26h-5Z"/></svg><span>Honda</span></button>
+<button type="button" class="make-tile" data-brand="Lexus" aria-pressed="false" aria-label="Lexus"><svg class="badge-icon" viewBox="0 0 50 32" aria-hidden="true" fill="currentColor"><path d="M32.6 3.3a21 13.7 0 1 0 11.7 18.0M35.7 4.3Q47 9 45.6 17" fill="none" stroke="currentColor" stroke-width="2.85"/><path d="M28 2.8C21 10 15.3 17.1 15.4 19.4q.1 3.8 6.5 3.8h22l1.9-3.7H25.6q-4 0-1.6-3.6l9-12.4Z"/></svg><span>Lexus</span></button>
+<button type="button" class="make-tile" data-brand="Mercedes-Benz" aria-pressed="false" aria-label="Mercedes-Benz"><svg class="badge-icon" viewBox="0 0 50 32" aria-hidden="true" fill="currentColor"><circle cx="25" cy="16" r="14.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M25 1.5 27 14.7 37.8 23.3 25 18.4 12.2 23.3 23 14.7Z"/></svg><span>Mercedes</span></button>
+<button type="button" class="make-tile" data-brand="BMW" aria-pressed="false" aria-label="BMW"><svg class="badge-icon" viewBox="0 0 50 32" aria-hidden="true" fill="currentColor"><g transform="translate(25 16)"><circle r="15.8"/><circle r="10.3" fill="white"/><path d="M0 0H-9.4A9.4 9.4 0 0 1 0-9.4ZM0 0H9.4A9.4 9.4 0 0 1 0 9.4Z"/><g font-family="Arial,sans-serif" font-size="5" text-anchor="middle" fill="white" font-weight="bold"><text y="-11.3">M</text><text transform="rotate(-37)" y="-11.2">B</text><text transform="rotate(37)" y="-11.2">W</text></g></g></svg><span>BMW</span></button></div>
+      <div class="q-logos" id="bike-makes" role="group" aria-label="Popular motorcycle makes" hidden></div>
+    </div>
+    <div class="fields">
+      <div class="field q-make">
+        <label id="q-make" for="vehicle-make">Make</label>
+        <input id="vehicle-make" name="make" maxlength="70" placeholder="e.g. Toyota" required>
+        <button type="button" class="pick" data-field="make" aria-haspopup="dialog" aria-controls="v-picker" aria-labelledby="q-make make-choice" hidden><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m4 11 2.1-5a2 2 0 0 1 2-1.3h7.8a2 2 0 0 1 2 1.3l2.1 5M2 9l2 2-1 2v5h18v-5l-1-2 2-2M4 11h16M6 14.6h2m8 0h2M5 18v2m14-2v2"/></svg><span id="make-choice"></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="field q-model">
+        <label id="q-model" for="vehicle-model">Model</label>
+        <input id="vehicle-model" name="model" maxlength="70" placeholder="e.g. Corolla" required>
+        <button type="button" class="pick" data-field="model" aria-haspopup="dialog" aria-controls="v-picker" aria-labelledby="q-model model-choice" hidden><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2.5 7 12 2.5 21.5 7 12 11.5 2.5 7Zm0 5L12 16.5l9.5-4.5m-19 5 9.5 4.5 9.5-4.5"/></svg><span id="model-choice"></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="field q-year">
+        <label id="q-year" for="vehicle-year">Year</label>
+        <input id="vehicle-year" name="year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 2016" title="Enter a four-digit year" required>
+        <button type="button" class="pick" data-field="year" aria-haspopup="dialog" aria-controls="v-picker" aria-labelledby="q-year year-choice" hidden><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg><span id="year-choice"></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <label class="field q-service">Service needed<span class="q-service-wrap"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 7.3a6 6 0 0 1-7.8 6.2l-7 7a2.2 2.2 0 0 1-3-3.1l6.9-7A6 6 0 0 1 17 3l-3.9 4 3.8 3.8L21 7.3Z"/></svg><select name="service" aria-describedby="quote-help" required>
 <option value="">Choose a service</option>
 <optgroup label="Car keys">
   <option value="lost-keys">All car keys lost</option>
@@ -39,18 +67,42 @@
   <option value="bench-eeprom-module-repair">Bench EEPROM &amp; Module Repair</option>
 </optgroup>
 <option value="unsure">Other / please advise</option>
-</select></label>
+</select><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></label>
     </div>
     <p class="quote-help" id="quote-help" aria-live="polite"></p>
-    <div class="actions"><button class="button darkbtn" type="submit">Preview enquiry</button></div></form>
-    <section id="message-preview" class="previewbox" tabindex="-1" hidden><h3>Your WhatsApp message</h3>
-    <pre id="message-text"></pre><p>You can edit and send this message in WhatsApp.</p>
-    <a class="button goldbtn" id="wa-draft" href="https://wa.me/2348032260676">Continue to WhatsApp</a></section><details class="quote-pricing"><summary>What affects the price of a car key?</summary>
-      <p>A spare cut from a working key and a replacement after every key is lost are different jobs. Your vehicle’s year and model, the type of key and whether it needs cutting or programming all affect the quote.</p></details></div><aside class="sidebox"><p class="eyebrow">Ilorin, Kwara State</p><h2>Speak to the workshop</h2><p>Call to discuss a fault, check compatibility or arrange a visit.</p><div class="actions">
-  <a class="button darkbtn" href="tel:+2348032260676"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m5 3 3 1 1.5 4-2 2a14 14 0 0 0 6.5 6.5l2-2 4 1.5 1 3c-.6 1.4-1.6 2-3 2C11 20.5 3.5 13 3 6c0-1.4.6-2.4 2-3Z"/></svg>0803 226 0676</a>
+    <div id="q-status" role="status" class="sr"></div>
+    <div class="actions"><button class="button darkbtn q-continue" type="submit"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 11.7a9 9 0 0 1-9.2 9.1 10 10 0 0 1-4.4-1l-5 1.3 1.5-4.8a9.5 9.5 0 0 1-1.1-4.6 9.1 9.1 0 0 1 18.2 0Z"/><path fill="currentColor" stroke="none" d="M9 7.1c-.5-.2-1.3-.1-1.8.5-1.3 1.5-.7 3.5 1.4 6s4.7 3.5 6.1 3.4c1.2-.1 2.4-1.4 2.3-2.4 0-.3-2.8-1.7-3.1-1.6-.4.1-1.2 1.4-1.5 1.4-.9-.2-3.3-2.2-3.3-3.1 0-.3 1.1-1 1.1-1.5 0-.4-1-2.6-1.2-2.7Z"/></svg>Preview WhatsApp message<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+  </form>
+  <section id="message-preview" class="previewbox" tabindex="-1" hidden><h3>Your WhatsApp message</h3>
+    <pre id="message-text"></pre><p>You can edit your message in WhatsApp before sending it.</p>
+    <a class="button goldbtn" id="wa-draft" href="https://wa.me/2348032260676">Continue to WhatsApp <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  </section>
+  <details class="quote-pricing"><summary>What affects the price of a car key?</summary>
+      <p>A spare cut from a working key and a replacement after every key is lost are different jobs. Your vehicle’s year and model, the type of key and whether it needs cutting or programming all affect the quote.</p></details>
+  <dialog class="v-picker" id="v-picker" aria-labelledby="v-title" aria-describedby="v-description">
+  <div class="picker-inner">
+    <div class="picker-head">
+      <h2 id="v-title"></h2><button type="button" id="v-close" aria-label="Close" autofocus><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="v-search"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><input type="search" id="v-search" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="picker-controls"><span id="v-description"></span><button type="button" id="v-all" hidden></button></div>
+    <div class="v-scroller" id="v-scroller" tabindex="-1"><div id="v-options"></div></div>
+    <div class="v-foot"><button type="button" id="v-manual"></button><button type="button" id="v-clear">Clear</button></div>
+  </div>
+</dialog>
+</div>
+<aside class="sidebox q-side">
+  <div class="q-photo"><img src="./assets/hero.webp" width="1650" height="825" alt="" loading="lazy"></div>
+  <div class="workshop"><p class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Ilorin, Kwara State</p><h2>Speak to the workshop</h2>
+    <p>Call to discuss a fault, check compatibility or arrange a visit.</p>
+    <div class="actions"><a class="button darkbtn" href="tel:+2348032260676"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m5 3 3 1 1.5 4-2 2a14 14 0 0 0 6.5 6.5l2-2 4 1.5 1 3c-.6 1.4-1.6 2-3 2C11 20.5 3.5 13 3 6c0-1.4.6-2.4 2-3Z"/></svg>0803 226 0676</a>
   <a class="button darkbtn" href="tel:+2348055805118"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="m5 3 3 1 1.5 4-2 2a14 14 0 0 0 6.5 6.5l2-2 4 1.5 1 3c-.6 1.4-1.6 2-3 2C11 20.5 3.5 13 3 6c0-1.4.6-2.4 2-3Z"/></svg>0805 580 5118</a>
 </div>
-<p><strong>Workshop address</strong><br>No. 21, Asadam Road, Ilorin, Kwara State<br><a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=No.+21%2C+Asadam+Road%2C+Ilorin%2C+Kwara+State%2C+Nigeria">View address on Google Maps</a></p><p><strong>Vehicle coverage</strong><br>Asian, European and American vehicles</p><a class="textlink" href="https://wa.me/2348032260676">Open WhatsApp chat</a></aside></div></section></main><footer class="footer"><div class="shell"><div class="footgrid"><a class="brand" href="./" aria-label="Wisecom home"><img class="monogram" src="./assets/wisecom-mark.png" width="44" height="44" alt=""><span><b>Wisecom</b><small>Automotive</small></span></a><nav class="footnav" aria-label="Footer navigation"><a href="./">Home</a><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav></div><div class="footbottom">
+    <div class="q-location"><strong>Workshop address</strong><p>No. 21, Asadam Road, Ilorin, Kwara State</p>
+      <div><a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=No.+21%2C+Asadam+Road%2C+Ilorin%2C+Kwara+State%2C+Nigeria">Google Maps <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="textlink" href="https://wa.me/2348032260676">WhatsApp <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</aside></div></section></main><footer class="footer"><div class="shell"><div class="footgrid"><a class="brand" href="./" aria-label="Wisecom home"><img class="monogram" src="./assets/wisecom-mark.png" width="44" height="44" alt=""><span><b>Wisecom</b><small>Automotive</small></span></a><nav class="footnav" aria-label="Footer navigation"><a href="./">Home</a><a href="./services.html">Services</a><a href="./about.html">About</a><a href="./gallery.html">Gallery</a><a href="./faqs.html">FAQs</a><a href="./contact.html" aria-current="page">Contact</a></nav></div><div class="footbottom">
   <span>Wisecom Automotive · No. 21, Asadam Road, Ilorin, Kwara State</span>
   <div class="actions">
     <a href="tel:+2348032260676">0803 226 0676</a>

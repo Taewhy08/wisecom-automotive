@@ -4,8 +4,8 @@ for (const button of filters) {
     let shown = 0;
     for (const option of filters) option.setAttribute('aria-pressed', String(option === button));
     for (const item of document.querySelectorAll('[data-category]')) {
-      item.hidden = button.dataset.filter !== 'All' && button.dataset.filter !== item.dataset.category;
-      if (!item.hidden) shown++;
+      item.hidden = button.dataset.filter !== 'All' && !item.dataset.category.split(' ').includes(button.dataset.filter);
+      if (!item.hidden) shown += item.querySelectorAll('img').length;
     }
     document.getElementById('gallery-status').textContent = shown + (shown === 1 ? ' image shown' : ' images shown');
   });
