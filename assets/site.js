@@ -41,6 +41,8 @@ if (form) {
   const preview = document.getElementById('message-preview');
   const link = document.getElementById('wa-draft');
   const destination = new URL(link.href);
+  const vin = form.elements.namedItem('vin');
+  if (vin) vin.addEventListener('input', () => { vin.value = vin.value.toUpperCase(); });
   form.addEventListener('input', () => { preview.hidden = true; });
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -56,6 +58,10 @@ if (form) {
     }
     const vehicle = [value('year'), value('make'), value('model')].filter(Boolean).join(' ');
     const lines = ['Hello Wisecom, I’d like a quote.', 'Service: ' + service.selectedOptions[0].textContent, 'Vehicle: ' + vehicle];
+    if (value('vin')) lines.push('VIN: ' + value('vin'));
+    if (value('key_type')) lines.push('Key type: ' + value('key_type'));
+    if (value('notes')) lines.push('Additional information: ' + value('notes'));
+    if (value('vin_photo')) lines.push('VIN photo: I will attach it in WhatsApp.');
     const message = lines.join('\n');
     destination.searchParams.set('text', message);
     link.href = destination.href;
@@ -71,3 +77,21 @@ document.addEventListener('keydown', event => {
     menu.querySelector('summary').focus();
   }
 });
+const order = document.getElementById('order-form');
+if (order) {
+  const preview = document.getElementById('order-preview');
+  order.addEventListener('input', () => { preview.hidden = true; });
+  order.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(order);
+    const value = name => String(data.get(name) || '').trim();
+    const lines = ['Hello Wisecom, I would like current product pricing.', 'Product: ' + value('product'), 'Chip ID: ' + value('chip'), 'Quantity: ' + value('quantity'), 'Order type: ' + value('type'), 'Delivery: ' + value('city') + ', ' + value('state')];
+    if (value('reference')) lines.push('Reference: ' + value('reference'));
+    if (value('notes')) lines.push('Notes: ' + value('notes'));
+    const message = lines.join('\n');
+    document.getElementById('order-text').textContent = message;
+    document.getElementById('order-wa').href = 'https://wa.me/2348032260676?text=' + encodeURIComponent(message);
+    preview.hidden = false;
+    preview.focus();
+  });
+}
