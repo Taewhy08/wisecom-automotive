@@ -83,3 +83,19 @@ if (order) {
     preview.focus();
   });
 }
+
+
+/* Open WhatsApp directly on Android where supported, retaining the web fallback. */
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const anchor = event.target.closest('a[href]');
+  if (!anchor || !/Android/i.test(navigator.userAgent)) return;
+  const url = new URL(anchor.href);
+  if (url.hostname !== 'wa.me' || url.pathname !== '/2348032260676') return;
+  const phone = url.pathname.slice(1);
+  const message = url.searchParams.get('text');
+  const query = 'phone=' + phone + (message === null ? '' : '&text=' + encodeURIComponent(message));
+  event.preventDefault();
+  // Chrome-compatible intent without a package restriction supports either WhatsApp edition.
+  location.href = 'intent://send?' + query + '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(url.href) + ';end';
+});
