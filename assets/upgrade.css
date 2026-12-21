@@ -11,3 +11,17 @@
 .proof-grid blockquote{margin:0;padding:18px;color:#363a30;line-height:1.55;font-size:16px}
 
 .wc-prep{border:1px solid #c4b48d;border-radius:9px;padding:14px 16px;margin:18px 0;color:#272923;background:#faf7ee}.wc-prep p{margin:6px 0 10px}.wc-prep .textlink{color:#604a19}.wc-launch{min-height:54px;box-shadow:0 7px 24px #0006}
+
+nav .wc-install{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;background:none;border:0;padding:.5rem 0;color:#e2be7c;font:inherit;font-size:.94rem;font-weight:600;line-height:1.4;cursor:pointer}
+nav .wc-install:hover{text-decoration:underline;text-underline-offset:5px}
+.mobilelinks .wc-install{padding:.8rem .2rem;min-height:44px}
+.header-row nav{align-items:center;flex-wrap:wrap}
+.header-row nav .wc-install{padding:0}
+@media(max-width:1100px){.navwrap .primarynav{gap:.45rem .8rem;justify-content:center}}
+@media(max-width:620px){.header-row nav{gap:10px}.header-row nav a,.header-row nav .wc-install{font-size:13px;min-height:38px;display:inline-flex;align-items:center}}
+#wc-install-help{box-sizing:border-box;width:min(410px,92vw);margin:auto;background:#faf8f1;color:#191c17;padding:28px;border:1px solid #d1b579;border-radius:16px;text-align:left;box-shadow:0 22px 80px #0004}
+#wc-install-help::backdrop{background:#10130fbb}
+#wc-install-help img{border-radius:12px}
+#wc-install-help h2{font-weight:600;line-height:1.2;font-size:1.65rem;color:#191c17;margin:18px 0 10px}
+#wc-install-help p{font-size:1rem;line-height:1.6;color:#42463e;margin:0 0 22px}
+#wc-install-help button{background:#dfba77;color:#181811;font:inherit;font-weight:700;border:0;border-radius:7px;width:100%;padding:13px;cursor:pointer}

@@ -1,6 +1,43 @@
 (()=>{const b='./';
-let bar=document.createElement('div');bar.className='preview-bar';bar.innerHTML='<button type="button" id="wc-install">Install Wisecom</button>';
-let pwa;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwa=e;document.body.append(bar)});bar.querySelector('button').onclick=async()=>{if(pwa){await pwa.prompt();pwa=null}else alert('To install Wisecom on Android or desktop, open the browser menu and choose Add to Home screen or Install app. Availability depends on your browser.')};
+let installEvent, installed = false;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installEvent = event;
+});
+window.addEventListener('appinstalled', () => {
+  installed = true;
+  installEvent = null;
+  document.querySelector('#wc-install-help')?.close();
+});
+function installationHelp(already) {
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(navigator.userAgent);
+  const dialog = document.createElement('dialog');
+  dialog.id = 'wc-install-help';
+  dialog.setAttribute('aria-labelledby','wc-install-title');
+  const instructions = ios
+    ? 'Open this page in Safari. Tap Share, then Add to Home Screen. If shown, turn on Open as Web App, then tap Add.'
+    : android
+    ? 'Open this page in Chrome. Tap the three dots, choose Add to Home screen or Install app, then confirm. If Chrome offers a shortcut, you can use that too.'
+    : 'In Chrome or Edge, look for the install icon in the address bar or open the browser menu and look for Install Wisecom or Apps. In Safari on Mac, choose File → Add to Dock.';
+  dialog.innerHTML = '<img src="./assets/icon-192.png" width="54" height="54" alt=""><h2 id="wc-install-title"></h2><p></p><form method="dialog"><button autofocus>Got it</button></form>';
+  dialog.querySelector('h2').textContent = already ? 'Wisecom is installed' : 'Install Wisecom';
+  dialog.querySelector('p').textContent = already ? 'You can open Wisecom from your apps.' : instructions + ' If the option is missing, check your apps or bookmark this page.';
+  document.body.append(dialog);
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.showModal();
+}
+document.querySelectorAll('.wc-install').forEach(button => button.addEventListener('click',async () => {
+  const menu = button.closest('details');
+  if (menu) { menu.open=false; menu.querySelector('summary').focus(); }
+  if (installed || navigator.standalone || window.matchMedia('(display-mode: standalone)').matches) return installationHelp(true);
+  const event = installEvent;
+  installEvent = null;
+  if (event) {
+    try { await event.prompt(); return; } catch {}
+  }
+  installationHelp(false);
+}));
 if('serviceWorker'in navigator)navigator.serviceWorker.register(b+'sw.js').catch(()=>{});
 const shell=document.createElement('aside');shell.className='wc-assistant';shell.innerHTML='<div class="wc-chat" hidden><div class="wc-chat-head"><img src="'+b+'assets/wisecom-mark.png" alt=""><div><b>Wisecom Assistant</b><small>Guided support</small></div><button class="wc-close" aria-label="Close assistant">×</button></div><div class="wc-history" aria-live="polite"></div><div class="wc-options"></div><form class="wc-text"><input placeholder="Ask about a service…" aria-label="Ask a question"><button>Send</button></form></div><button class="wc-launch" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10.8a8 8 0 0 1-12 7l-5 1 1-5a8 8 0 1 1 16-3Z"/><path d="M8 10h8m-8 3h5"/></svg> Ask Wisecom</button>';
 document.body.append(shell);const chat=shell.querySelector('.wc-chat'),history=shell.querySelector('.wc-history'),opts=shell.querySelector('.wc-options'),launch=shell.querySelector('.wc-launch');let topic='';
