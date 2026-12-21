@@ -25,3 +25,10 @@ nav .wc-install:hover{text-decoration:underline;text-underline-offset:5px}
 #wc-install-help h2{font-weight:600;line-height:1.2;font-size:1.65rem;color:#191c17;margin:18px 0 10px}
 #wc-install-help p{font-size:1rem;line-height:1.6;color:#42463e;margin:0 0 22px}
 #wc-install-help button{background:#dfba77;color:#181811;font:inherit;font-weight:700;border:0;border-radius:7px;width:100%;padding:13px;cursor:pointer}
+
+.hero .button.wc-install{color:var(--gold);border-color:var(--gold)}
+@media(max-width:620px){
+ .hero .herobody .actions{width:100%;display:grid;grid-template-columns:1fr 1.12fr;gap:.6rem}
+ .hero .herobody .actions .button{padding:.7rem .35rem;font-size:.9rem;gap:.35rem}
+ .hero .button.wc-install{grid-column:1/-1}
+}
