@@ -32,3 +32,10 @@ nav .wc-install:hover{text-decoration:underline;text-underline-offset:5px}
  .hero .herobody .actions .button{padding:.7rem .35rem;font-size:.9rem;gap:.35rem}
  .hero .button.wc-install{grid-column:1/-1}
 }
+
+/* Keep Shop visible alongside Services, including in the service centre. */
+nav a.wc-shop{color:var(--gold,#e3bc76);font-weight:650}
+.header-row nav{align-items:center;flex-wrap:wrap}
+@media(max-width:370px){.header-row nav{gap:2px 12px;justify-content:flex-start}}
+@media(min-width:791px){.navwrap .primarynav{column-gap:clamp(.8rem,calc(6vw - 3.15rem),1.75rem);align-items:center;justify-content:center}.navwrap .headcta{white-space:nowrap}}
+@media(min-width:791px) and (max-width:926px){.bar .navwrap{gap:8px}.navwrap .primarynav{column-gap:clamp(.48rem,calc(10vw - 4.5rem),.9rem)}.navwrap .monogram{width:2.1rem;height:2.1rem}.navwrap .primarynav a,.navwrap .primarynav button.wc-install{font-size:.875rem}.navwrap .brand b{font-size:.94rem;letter-spacing:.1em}.navwrap .brand small{font-size:.59rem;letter-spacing:.2em}.navwrap .brand{gap:.45rem}.navwrap .headcta{font-size:.875rem;padding-inline:.7rem}}
